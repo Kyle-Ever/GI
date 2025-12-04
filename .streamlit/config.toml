@@ -1,0 +1,3 @@
+[server]
+# アップロードサイズ上限を500MBに設定
+maxUploadSize = 500  # MB単位

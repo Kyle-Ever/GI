@@ -1,0 +1,58 @@
+# 棚前消費者行動分析システム - 設定ファイル
+
+# YOLOv8 設定（検出のみ）
+yolo:
+  model: "models/yolov8l.pt"   # large model (高精度、Medium→Large)
+  confidence: 0.35      # 検出の信頼度閾値 (0.4→0.35 さらに緩和)
+  iou: 0.45             # IoU閾値
+  device: 0             # GPU device (0=最初のGPU, cpu=CPUモード)
+  classes: [0]          # 検出対象クラス (0=person)
+  imgsz: 1024           # 推論画像サイズ (デフォルト640→1024、検出精度向上)
+
+# BoxMOT トラッキング設定
+boxmot:
+  reid_model: "models/clip_market1501.pt"  # CLIP-based ReIDモデル (最高精度、大規模学習済み)
+  track_buffer: 180      # トラック保持フレーム数 (150→180, 7.2秒@25fps)
+  match_thresh: 0.3      # マッチング閾値 (0.4→0.3、トラッキング継続性向上)
+  proximity_thresh: 0.3  # 空間的近接性閾値 (0.25→0.3、空間判定緩和)
+  appearance_thresh: 0.25 # 外見類似度閾値 (0.15→0.25、姿勢変化に寛容)
+  fp16: true             # GPU高速化 (FP16演算)
+
+# デフォルトROI設定
+roi:
+  # シングルROIモード（後方互換）
+  default:
+    x1: 100
+    y1: 100
+    x2: 500
+    y2: 500
+
+  # デュアルROIモード
+  measurement_zone:
+    x1: 50
+    y1: 50
+    x2: 700
+    y2: 500
+
+  shelf_roi:
+    x1: 200
+    y1: 200
+    x2: 500
+    y2: 400
+
+# 出力設定
+output:
+  video_dir: "storage/output"
+  csv_dir: "storage/csv"
+  video_codec: "mp4v"
+  video_extension: ".mp4"
+
+# 描画設定
+visualization:
+  bbox_thickness: 2
+  bbox_color_outside: [0, 255, 0]  # 緑 (ROI外)
+  bbox_color_inside: [0, 0, 255]   # 赤 (ROI内)
+  roi_color: [255, 255, 0]         # 黄色 (ROI枠)
+  roi_thickness: 3
+  font_scale: 0.6
+  font_thickness: 2

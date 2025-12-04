@@ -1,0 +1,21 @@
+# 棚前消費者行動分析システム - MVP版
+# Python 3.9+
+
+# Web UI Framework
+streamlit>=1.28.0
+
+# Computer Vision & Object Detection
+ultralytics>=8.0.0  # YOLOv8
+opencv-python>=4.8.0
+boxmot>=12.0.0  # Multi-object tracking (DeepOcSort + OSNet ReID)
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0  # BoxMOT works with numpy 2.x despite version warning
+
+# Configuration
+pyyaml>=6.0
+
+# Additional utilities
+pillow>=10.0.0
+streamlit-drawable-canvas-fix
